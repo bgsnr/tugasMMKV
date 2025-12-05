@@ -1,0 +1,80 @@
+Starting project at /home/ardiant/Documents/FILE CODING/tryFirebase
+React Compiler enabled
+Starting Metro Bundler
+warning: Bundler cache is empty, rebuilding (this may take a minute)
+Waiting on http://localhost:8081
+Logs for your project will appear below.
+› Detected a change in babel.config.js. Restart the server to see the new results. You may need to clear the bundler cache with the --clear flag for your changes to take effect.
+Web node_modules/expo-router/entry.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+Web node_modules/expo-router/entry.js ░░░░░░░░░░░░░░░░  1.0% (1/2)
+λ node_modules/expo-router/node/render.js ░░░░░░░░░░░░░░░░  1.0% (1/2)
+Web node_modules/expo-router/entry.js ▓▓░░░░░░░░░░░░░░ 13.2% ( 4/15)
+λ node_modules/expo-router/node/render.js ▓▓░░░░░░░░░░░░░░ 13.6% ( 20/149)
+Web node_modules/expo-router/entry.js ▓▓░░░░░░░░░░░░░░ 13.2% ( 4/15)
+λ node_modules/expo-router/node/render.js ▓▓░░░░░░░░░░░░░░ 16.5% ( 85/209)
+Web node_modules/expo-router/entry.js ▓▓░░░░░░░░░░░░░░ 17.9% ( 15/109)
+λ node_modules/expo-router/node/render.js ▓▓▓▓▓░░░░░░░░░░░ 35.6% (219/367)
+Web node_modules/expo-router/entry.js ▓▓░░░░░░░░░░░░░░ 17.9% ( 97/237)
+λ node_modules/expo-router/node/render.js ▓▓▓▓▓▓░░░░░░░░░░ 40.4% (276/434)
+| Warning: Unknown at rule: @tailwind (app/global.css:1:10):
+| > 1 | @tailwind base;
+|     |          ^
+|   2 | @tailwind components;
+|   3 | @tailwind utilities;
+| Warning: Unknown at rule: @tailwind (app/global.css:2:10):
+|   1 | @tailwind base;
+| > 2 | @tailwind components;
+|     |          ^
+|   3 | @tailwind utilities;
+| Warning: Unknown at rule: @tailwind (app/global.css:3:10):
+|   1 | @tailwind base;
+|   2 | @tailwind components;
+| > 3 | @tailwind utilities;
+|     |          ^
+| (node:77235) DeprecationWarning: Passing lineNumber and colNumber is deprecated to @babel/code-frame. Please use `codeFrameColumns`.
+| (Use `node --trace-deprecation ...` to show where the warning was created)
+Web node_modules/expo-router/entry.js ▓▓▓░░░░░░░░░░░░░ 19.9% (146/331)
+λ node_modules/expo-router/node/render.js ▓▓▓▓▓▓▓▓▓▓░░░░░░ 68.3% (428/518)
+Web node_modules/expo-router/entry.js ▓▓▓▓▓▓▓░░░░░░░░░ 48.9% (321/459)
+λ node_modules/expo-router/node/render.js ▓▓▓▓▓▓▓▓▓▓▓▓▓░░░ 81.9% (513/567)
+| Warning: Unknown at rule: @tailwind (app/global.css:1:10):
+| > 1 | @tailwind base;
+|     |          ^
+|   2 | @tailwind components;
+|   3 | @tailwind utilities;
+| Warning: Unknown at rule: @tailwind (app/global.css:2:10):
+|   1 | @tailwind base;
+| > 2 | @tailwind components;
+|     |          ^
+|   3 | @tailwind utilities;
+| Warning: Unknown at rule: @tailwind (app/global.css:3:10):
+|   1 | @tailwind base;
+|   2 | @tailwind components;
+| > 3 | @tailwind utilities;
+|     |          ^
+Web node_modules/expo-router/entry.js ▓▓▓▓▓▓▓▓▓▓░░░░░░ 66.2% (461/575)
+λ node_modules/expo-router/node/render.js ▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░ 87.8% (566/609)
+Web node_modules/expo-router/entry.js ▓▓▓▓▓▓▓▓▓▓▓▓░░░░ 80.6% (597/679)
+λ node_modules/expo-router/node/render.js ▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░ 93.1% (633/675)
+Web node_modules/expo-router/entry.js ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 99.9% (770/770)
+λ node_modules/expo-router/node/render.js ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 98.1% (727/734)
+Web Bundled 35704ms node_modules/expo-router/entry.js (770 modules)
+λ Bundled 35807ms node_modules/expo-router/node/render.js (737 modules)
+λ  WARN  props.pointerEvents is deprecated. Use style.pointerEvents 
+Web node_modules/expo-router/entry.js ▓▓░░░░░░░░░░░░░░ 16.7% ( 78/268)
+Web node_modules/expo-router/entry.js ▓▓▓▓▓▓▓░░░░░░░░░ 47.7% (301/436)
+| Warning: Unknown at rule: @tailwind (app/global.css:1:10):
+| > 1 | @tailwind base;
+|     |          ^
+|   2 | @tailwind components;
+|   3 | @tailwind utilities;
+| Warning: Unknown at rule: @tailwind (app/global.css:2:10):
+|   1 | @tailwind base;
+| > 2 | @tailwind components;
+|     |          ^
+|   3 | @tailwind utilities;
+| Warning: Unknown at rule: @tailwind (app/global.css:3:10):
+|   1 | @tailwind base;
+|   2 | @tailwind components;
+| > 3 | @tailwind utilities;
+|     |          ^
