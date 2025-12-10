@@ -1,7 +1,10 @@
+
 // Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { getApp, getApps, initializeApp } from "firebase/app";
+import { getAuth, getReactNativePersistence, initializeAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
-import { getAuth } from 'firebase/auth';
+
 // TODO: Add SDKs for Firebase products that you want to use
 // https://firebase.google.com/docs/web/setup#available-libraries
 
@@ -17,9 +20,33 @@ const firebaseConfig = {
   measurementId: "G-WDNLM9EPE2"
 };
 
+console.log('[FirebaseConfig] Config:', JSON.stringify(firebaseConfig, null, 2));
+
 // Initialize Firebase
-const app = initializeApp(firebaseConfig);
-// Analytics is only available in web environment
-// Removed getAnalytics() as it's not compatible with React Native
+let app;
+if (getApps().length === 0) {
+  console.log('[FirebaseConfig] Initializing new App');
+  app = initializeApp(firebaseConfig);
+} else {
+  console.log('[FirebaseConfig] Using existing App');
+  app = getApp();
+}
+
+// Initialize Auth with persistence
+let auth;
+try {
+  console.log('[FirebaseConfig] Initializing Auth with Persistence');
+  auth = initializeAuth(app, {
+    persistence: getReactNativePersistence(AsyncStorage)
+  });
+  console.log('[FirebaseConfig] Auth initialized successfully');
+} catch (e) {
+  console.log('[FirebaseConfig] Auth init failed (likely already initialized):', e.message);
+  // If auth is already initialized (e.g. during hot reload), use the existing instance
+  auth = getAuth(app);
+  console.log('[FirebaseConfig] Retrieved existing Auth instance');
+}
+
+export { auth };
+
 export const db = getFirestore(app);
-export const auth = getAuth(app);

@@ -28,13 +28,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   useEffect(() => {
     const checkAuthState = async () => {
       try {
+        console.log('[Auth] Checking auth state...');
         const savedUser = await AsyncStorage.getItem('user');
+        console.log('[Auth] Saved user from storage:', savedUser ? 'Found' : 'Not found');
         if (savedUser) {
-          setUser(JSON.parse(savedUser));
+          const parsedUser = JSON.parse(savedUser);
+          console.log('[Auth] Setting user:', parsedUser.email);
+          setUser(parsedUser);
+        } else {
+          console.log('[Auth] No saved user found');
         }
         setLoading(false);
+        console.log('[Auth] Auth check complete');
       } catch (error) {
-        console.error('Error checking auth state:', error);
+        console.error('[Auth] Error checking auth state:', error);
         setLoading(false);
       }
     };

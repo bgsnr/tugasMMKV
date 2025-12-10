@@ -6,8 +6,11 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#ffffff',
+  },
+  contentContainer: {
     justifyContent: 'center',
     padding: 20,
+    flexGrow: 1,
   },
   title: {
     fontSize: 32,
@@ -62,20 +65,32 @@ const styles = StyleSheet.create({
   },
 });
 
-interface LoginScreenProps {
+interface RegisterScreenProps {
   onToggleMode: () => void;
 }
 
-export const LoginScreen: React.FC<LoginScreenProps> = ({ onToggleMode }) => {
+const RegisterScreen: React.FC<RegisterScreenProps> = ({ onToggleMode }) => {
+  const [displayName, setDisplayName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const { login } = useAuth();
+  const { register } = useAuth();
 
-  const handleLogin = async () => {
-    if (!email || !password) {
+  const handleRegister = async () => {
+    if (!displayName || !email || !password || !confirmPassword) {
       setError('Please fill in all fields');
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      setError('Passwords do not match');
+      return;
+    }
+
+    if (password.length < 6) {
+      setError('Password must be at least 6 characters');
       return;
     }
 
@@ -83,18 +98,34 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onToggleMode }) => {
     setError('');
 
     try {
-      await login(email, password);
+      await register(email, password, displayName);
     } catch (err: any) {
-      setError(err.message || 'Login failed');
-      Alert.alert('Login Error', err.message || 'Failed to log in');
+      setError(err.message || 'Registration failed');
+      Alert.alert('Registration Error', err.message || 'Failed to register');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
-      <Text style={styles.title}>Login</Text>
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={styles.contentContainer}
+      showsVerticalScrollIndicator={false}
+    >
+      <Text style={styles.title}>Sign Up</Text>
+
+      <View style={styles.inputContainer}>
+        <Text style={styles.label}>Full Name</Text>
+        <TextInput
+          style={styles.input}
+          placeholder="Enter your full name"
+          placeholderTextColor="#999999"
+          value={displayName}
+          onChangeText={setDisplayName}
+          editable={!loading}
+        />
+      </View>
 
       <View style={styles.inputContainer}>
         <Text style={styles.label}>Email</Text>
@@ -123,22 +154,37 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onToggleMode }) => {
         />
       </View>
 
+      <View style={styles.inputContainer}>
+        <Text style={styles.label}>Confirm Password</Text>
+        <TextInput
+          style={styles.input}
+          placeholder="Confirm your password"
+          placeholderTextColor="#999999"
+          value={confirmPassword}
+          onChangeText={setConfirmPassword}
+          editable={!loading}
+          secureTextEntry
+        />
+      </View>
+
       {error ? <Text style={styles.errorText}>{error}</Text> : null}
 
       <TouchableOpacity
         style={styles.button}
-        onPress={handleLogin}
+        onPress={handleRegister}
         disabled={loading}
       >
-        <Text style={styles.buttonText}>{loading ? 'Logging in...' : 'Login'}</Text>
+        <Text style={styles.buttonText}>{loading ? 'Creating account...' : 'Sign Up'}</Text>
       </TouchableOpacity>
 
       <Text style={styles.toggleText}>
-        Don&apos;t have an account?{' '}
+        Already have an account?{' '}
         <Text style={styles.toggleLink} onPress={onToggleMode}>
-          Sign up
+          Login
         </Text>
       </Text>
     </ScrollView>
   );
 };
+
+export default RegisterScreen;
